@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guitar Chord Browser</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <h1>Guitar Chord Browser</h1>
+      <p>Click a chord or progression to see the fingering diagram</p>
+    </div>
+    <button class="help-btn" id="helpBtn">?</button>
+  </div>
+</header>
+
+<!-- Help modal -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>How to Read the Diagram</h2>
+      <button class="modal-close" id="modalClose">✕</button>
+    </div>
+    <div class="modal-body">
+
+      <div class="help-section">
+        <h3>The Fretboard</h3>
+        <p>The diagram shows the guitar neck as if it's lying flat in front of you. The ivory vertical bar on the left is the <strong>nut</strong> — the starting point of the neck. Horizontal lines are the <strong>strings</strong> and vertical lines are the <strong>frets</strong>.</p>
+      </div>
+
+      <div class="help-section">
+        <h3>The Strings</h3>
+        <p>All 6 strings are shown top to bottom, from thinnest to thickest. The thinnest string (<strong>e</strong>) is at the top and the thickest (<strong>E</strong>) is at the bottom.</p>
+        <div class="string-names-demo">
+          <span class="sn thin">e · High E</span>
+          <span class="sn">B · B</span>
+          <span class="sn">G · G</span>
+          <span class="sn">D · D</span>
+          <span class="sn">A · A</span>
+          <span class="sn thick">E · Low E</span>
+        </div>
+      </div>
+
+      <div class="help-section">
+        <h3>Symbols at the Start of Each String</h3>
+        <div class="help-items">
+          <div class="help-item">
+            <span class="symbol-x">✕</span>
+            <div>
+              <strong>Muted string</strong>
+              <p>Don't play this string. You can mute it with your palm or simply skip it when strumming.</p>
+            </div>
+          </div>
+          <div class="help-item">
+            <span class="symbol-o"></span>
+            <div>
+              <strong>Open string</strong>
+              <p>Play this string without pressing any fret. It rings at its natural open pitch.</p>
+            </div>
+          </div>
+          <div class="help-item">
+            <span class="symbol-dot">2</span>
+            <div>
+              <strong>Finger position</strong>
+              <p>The gold dot shows where to press a finger down. The number tells you which finger to use:</p>
+              <div class="finger-list">
+                <span><strong>1</strong> Index</span>
+                <span><strong>2</strong> Middle</span>
+                <span><strong>3</strong> Ring</span>
+                <span><strong>4</strong> Pinky</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="help-section">
+        <h3>Fret Numbers</h3>
+        <p>The numbers below the diagram indicate the fret number. Fret 1 is the closest to the nut. Higher numbers are further down the neck toward the guitar body.</p>
+      </div>
+
+      <div class="help-section">
+        <h3>How to Mute a String</h3>
+        <p>When you see a red ✕, that string must stay silent. There are two practical ways to do this:</p>
+        <div class="mute-methods">
+          <div class="mute-method">
+            <div class="mute-method-title">Thumb over the neck</div>
+            <p>Wrap your fretting hand thumb over the top of the neck so it lightly touches the low E string. This is the most common way beginners mute the 6th string in chords like C and A. It takes some wrist flexibility but feels natural quickly.</p>
+          </div>
+          <div class="mute-method">
+            <div class="mute-method-title">Rest a nearby finger on it</div>
+            <p>Let one of your fretting fingers lightly touch the muted string without pressing it down. For example, when playing D major, the base of your index finger can graze the A string to silence it. You're not pressing — just resting.</p>
+          </div>
+          <div class="mute-method">
+            <div class="mute-method-title">Skip the string when strumming</div>
+            <p>The simplest option: aim your strum to start from a lower string and avoid the muted one entirely. This is perfectly valid and many experienced players do it too.</p>
+          </div>
+        </div>
+        <p class="mute-note">Don't worry too much about muting at first — focus on getting the fretted notes to ring clearly. Muting precision comes naturally with time.</p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-tabs">
+      <button class="tab-btn active" id="tabChords">Chords</button>
+      <button class="tab-btn" id="tabProgressions">Progressions</button>
+    </div>
+
+    <div id="chordsPanel">
+      <div class="filter-row" id="filters"></div>
+      <div class="chord-list" id="chordList"></div>
+    </div>
+
+    <div id="progsPanel" style="display:none">
+      <div class="prog-list" id="progList"></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="chord-display" id="chordDisplay">
+      <p class="empty-state">Select a chord or progression</p>
+    </div>
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
